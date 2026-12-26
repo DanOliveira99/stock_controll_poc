@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="POC PWA para leitura de código de barras pela câmera do celular." />
+  <meta name="description" content="POC PWA para leitura de código de barras e consulta de produtos." />
 
   <!-- Suporte PWA para iOS Safari -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -20,9 +20,9 @@
 <body>
   <main class="app">
     <header class="header">
-      <div class="badge">POC PWA • 100% Local</div>
+      <div class="badge">POC PWA • Scanner + API Gratuita</div>
       <h1>Leitor de Código de Barras</h1>
-      <p class="subtitle">Escaneie códigos EAN-13 direto pela câmera do celular</p>
+      <p class="subtitle">Escaneie o produto para buscar marca, nome e foto</p>
     </header>
 
     <div id="httpsWarning" class="alert alert-warn hidden" role="alert">
@@ -57,28 +57,100 @@
       <p id="statusMessage" class="status-message" aria-live="polite"></p>
     </section>
 
+    <section id="loadingCard" class="loading-card hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <div class="loading-title">Consultando produto...</div>
+        <div id="loadingEan" class="loading-ean"></div>
+      </div>
+    </section>
+
     <section id="resultCard" class="result-card hidden" aria-live="polite">
       <div class="result-header">
-        <span class="result-label">Código identificado</span>
+        <span id="resultSource" class="source-badge">Open Food Facts</span>
         <span id="resultFormat" class="format-badge">EAN_13</span>
       </div>
 
-      <output id="resultCode" class="result-code">0000000000000</output>
+      <div class="product-preview">
+        <div id="productPhotoBox" class="product-photo-box">
+          <img id="productPhoto" class="product-photo hidden" alt="Foto do produto" />
+          <div id="brokenPhotoFallback" class="broken-photo hidden" title="Foto indisponível">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+              <line x1="2" y1="2" x2="22" y2="22"></line>
+            </svg>
+            <span>Sem foto</span>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="info-row">
+            <span class="info-label">Marca</span>
+            <strong id="productBrand" class="info-value">n/a</strong>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Produto</span>
+            <strong id="productName" class="info-value">n/a</strong>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Código</span>
+            <code id="resultCode" class="info-code">0000000000000</code>
+          </div>
+        </div>
+      </div>
 
       <div class="result-actions">
-        <button id="btnCopy" class="btn btn-success" type="button">Copiar número</button>
-        <button id="btnScanAgain" class="btn btn-secondary" type="button">Escanear outro</button>
+        <button id="btnCopy" class="btn btn-secondary" type="button">Copiar EAN</button>
+        <button id="btnEditProduct" class="btn btn-secondary" type="button">Editar</button>
+        <button id="btnScanAgain" class="btn btn-success" type="button">Escanear</button>
       </div>
     </section>
 
     <section id="historySection" class="history-section hidden">
       <div class="history-header">
-        <h2>Últimas leituras</h2>
+        <h2>Produtos salvos (<span id="savedCount">0</span>)</h2>
         <button id="btnClearHistory" class="btn-link" type="button">Limpar</button>
       </div>
       <ul id="historyList" class="history-list"></ul>
     </section>
   </main>
+
+  <!-- Modal de cadastro manual (quando produto não é encontrado na API ou ao editar) -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Produto não encontrado</h2>
+        <button id="btnCloseModal" class="modal-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <p id="modalSubtitle" class="modal-subtitle">
+        Não encontramos este código nas APIs gratuitas. Informe os dados abaixo para salvar no aparelho:
+      </p>
+
+      <div class="modal-ean-pill">
+        Código: <code id="modalEanCode"></code>
+      </div>
+
+      <form id="manualProductForm" class="modal-form">
+        <label class="field">
+          <span>Marca</span>
+          <input id="inputBrand" type="text" placeholder="Ex.: Camil, Qualy, Da Roz..." autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Nome do produto</span>
+          <input id="inputName" type="text" placeholder="Ex.: Arroz Branco 5kg" autocomplete="off" required />
+        </label>
+
+        <div class="modal-actions">
+          <button id="btnCancelModal" class="btn btn-secondary" type="button">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Salvar produto</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="./vendor/html5-qrcode.min.js"></script>
   <script src="./app.js"></script>

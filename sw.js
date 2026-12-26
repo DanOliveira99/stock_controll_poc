@@ -1,4 +1,4 @@
-const CACHE_NAME = "estoque-poc-v1";
+const CACHE_NAME = "estoque-poc-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -33,17 +33,20 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
+  const url = new URL(event.request.url);
+  // Não intercepta chamadas externas (APIs Open Food/Products/Beauty Facts)
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first para sempre pegar atualizações do GitHub Pages quando online
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
