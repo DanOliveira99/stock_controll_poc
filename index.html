@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="POC PWA para leitura de código de barras pela câmera do celular." />
+
+  <!-- Suporte PWA para iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Leitor EAN" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Leitor de Código de Barras — POC PWA</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="badge">POC PWA • 100% Local</div>
+      <h1>Leitor de Código de Barras</h1>
+      <p class="subtitle">Escaneie códigos EAN-13 direto pela câmera do celular</p>
+    </header>
+
+    <div id="httpsWarning" class="alert alert-warn hidden" role="alert">
+      <strong>Atenção:</strong> o navegador só libera a câmera em <strong>HTTPS</strong> (ou <code>localhost</code>).
+      Se estiver acessando por IP local sem HTTPS, a câmera será bloqueada.
+    </div>
+
+    <section class="scanner-card">
+      <div id="scannerContainer" class="scanner-container hidden">
+        <div id="reader"></div>
+        <div class="scanner-hint">Centralize o código de barras na horizontal</div>
+      </div>
+
+      <div class="actions">
+        <button id="btnToggleCamera" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">📷</span>
+          <span id="btnToggleLabel">Abrir câmera e escanear</span>
+        </button>
+
+        <div class="secondary-actions">
+          <button id="btnTorch" class="btn btn-secondary hidden" type="button">
+            🔦 Lanterna
+          </button>
+
+          <label class="btn btn-secondary file-label" for="fileInput">
+            🖼️ Ler de uma foto
+            <input id="fileInput" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <p id="statusMessage" class="status-message" aria-live="polite"></p>
+    </section>
+
+    <section id="resultCard" class="result-card hidden" aria-live="polite">
+      <div class="result-header">
+        <span class="result-label">Código identificado</span>
+        <span id="resultFormat" class="format-badge">EAN_13</span>
+      </div>
+
+      <output id="resultCode" class="result-code">0000000000000</output>
+
+      <div class="result-actions">
+        <button id="btnCopy" class="btn btn-success" type="button">Copiar número</button>
+        <button id="btnScanAgain" class="btn btn-secondary" type="button">Escanear outro</button>
+      </div>
+    </section>
+
+    <section id="historySection" class="history-section hidden">
+      <div class="history-header">
+        <h2>Últimas leituras</h2>
+        <button id="btnClearHistory" class="btn-link" type="button">Limpar</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="./vendor/html5-qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
