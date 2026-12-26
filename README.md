@@ -1,8 +1,8 @@
-# Stock Controll — POC (Leitor de Código de Barras PWA)
+# stock_controll_poc — Leitor de Código de Barras (PWA)
 
 > **Aviso:** Este projeto é apenas uma **Prova de Conceito (POC)** criada para validar a leitura de códigos de barras pela câmera do celular e o enriquecimento de dados de produtos via APIs gratuitas. Ele servirá de base para um futuro aplicativo completo de **controle de estoque doméstico**.
 
-🔗 **Demo (GitHub Pages):** https://danoliveira99.github.io/stock_controll/
+🔗 **Demo (GitHub Pages):** https://danoliveira99.github.io/stock_controll_poc/
 
 ---
 
@@ -39,7 +39,7 @@ Esta aplicação é um **PWA (Progressive Web App)** 100% estático, sem servido
 ## Estrutura do projeto
 
 ```text
-stock_controll/
+stock_controll_poc/
 ├── index.html                 # Interface mobile-first e modal de cadastro manual
 ├── styles.css                 # Estilos (tema escuro, responsivo para Android/iOS)
 ├── app.js                     # Scanner de câmera, cascata de APIs e cache localStorage
@@ -53,7 +53,7 @@ stock_controll/
 
 ## Como usar no celular
 
-1. Acesse https://danoliveira99.github.io/stock_controll/ pelo Chrome (Android) ou Safari (iPhone). *(HTTPS é obrigatório para o navegador liberar a câmera.)*
+1. Acesse https://danoliveira99.github.io/stock_controll_poc/ pelo Chrome (Android) ou Safari (iPhone). *(HTTPS é obrigatório para o navegador liberar a câmera.)*
 2. Opcionalmente, instale na tela inicial:
    - **Android (Chrome):** Menu `⋮` → **Instalar app** / **Adicionar à tela inicial**.
    - **iPhone (Safari):** Botão **Compartilhar** → **Adicionar à Tela de Início**.

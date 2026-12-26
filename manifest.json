@@ -1,6 +1,6 @@
 {
-  "name": "Estoque Casa — Leitor de Código de Barras",
-  "short_name": "Leitor EAN",
+  "name": "stock_controll_poc — Leitor de Código de Barras",
+  "short_name": "stock_controll_poc",
   "description": "POC PWA para leitura de códigos de barras pela câmera do celular.",
   "start_url": "./",
   "scope": "./",
